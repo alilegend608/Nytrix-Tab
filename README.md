@@ -1,69 +1,115 @@
 # NYTRIX TAB
 
-Premium TAB list and sidebar scoreboard for **Paper 1.21+** (Java 21).
+**Premium Minecraft TAB List & Scoreboard Plugin**
 
-Only two features, done properly: a customizable **TAB list** and a customizable **scoreboard**.
+NYTRIX TAB is a custom Minecraft plugin designed to provide a professional, fully customizable TAB list and sidebar scoreboard for modern Minecraft servers.
 
-## Install (on your VPS)
+Built for performance, flexibility, and easy configuration.
 
-1. Use Paper (or a fork such as Purpur or Pufferfish) **1.21 or newer** and **Java 21+**.
-2. Upload `NytrixTab-1.0.0.jar` into the `plugins/` folder of the server.
-3. Start (or restart) the server. The folder `plugins/NytrixTab/` is created with:
-   `config.yml`, `tab.yml`, `scoreboard.yml`, `animations.yml`, `messages.yml`.
-4. Edit the files on the VPS (SFTP, nano, panel file manager) and run **`/nytrix reload`** in-game or in the console. No restart is needed.
+## Compatibility
 
-Optional plugins, detected automatically: PlaceholderAPI, LuckPerms, Vault.
-Without them everything still works (ranks come from permissions, balance shows `N/A`).
+- Minecraft: 1.21+
+- Server: Paper
+- Java: 21+
+- Compatible with Paper forks such as Purpur and Pufferfish.
+
+## Features
+
+### TAB List
+- Custom header and footer.
+- Animated header and footer.
+- Custom player name formatting.
+- Rank-based player sorting.
+- Prefix and suffix support.
+- Ping display.
+- Online player count.
+- Permission-based formatting.
+- World-based player layouts.
+- MiniMessage and HEX color support.
+- PlaceholderAPI integration.
+
+### Scoreboard
+- Fully customizable sidebar.
+- Animated scoreboard titles.
+- Custom scoreboard lines.
+- Dynamic placeholders.
+- Rank-based scoreboard profiles.
+- World-specific scoreboards.
+- Conditional lines.
+- Player information display.
+- Economy integration.
+- Custom refresh intervals.
+- Individual player scoreboard toggle.
+
+### Configuration
+All plugin settings are managed through YAML files.
+
+Available configuration files:
+
+- `config.yml`
+- `tab.yml`
+- `scoreboard.yml`
+- `animations.yml`
+- `messages.yml`
+
+Changes can be applied using `/nytrix reload` without restarting the server.
+
+## Optional Integrations
+
+- PlaceholderAPI
+- LuckPerms
+- Vault
+
+The plugin can operate without these dependencies.
 
 ## Commands
 
-| Command | Permission | Description |
-|---|---|---|
-| `/nytrix reload` | `nytrix.reload` | Reloads all five YAML files. An invalid file keeps its old values. |
-| `/nytrix tab <on\|off\|toggle>` | `nytrix.toggle` | Enables or disables the TAB list for everyone. |
-| `/nytrix scoreboard <on\|off\|toggle>` | `nytrix.toggle` | Enables or disables the scoreboard for everyone. |
-| `/nytrix info` | `nytrix.info` | Shows module states and detected integrations. |
-| `/sbtoggle [on\|off]` | `nytrix.scoreboard.toggle` (default: everyone) | A player hides or shows their own scoreboard. |
+| Command | Description |
+|---|---|
+| `/nytrix reload` | Reload plugin configurations |
+| `/nytrix tab <on/off/toggle>` | Toggle TAB |
+| `/nytrix scoreboard <on/off/toggle>` | Toggle scoreboard |
+| `/nytrix info` | Show plugin information |
+| `/sbtoggle` | Toggle your personal scoreboard |
 
-Aliases: `/ntab`, `/nytrixtab`, `/togglesb`.
-`nytrix.admin` (default: op) contains reload, toggle and info.
+## Permissions
 
-The on/off state is remembered in `plugins/NytrixTab/data.yml` (it overrides `modules:` in `config.yml`; delete the file to reset).
+| Permission | Description |
+|---|---|
+| `nytrix.admin` | Full plugin administration |
+| `nytrix.reload` | Reload configurations |
+| `nytrix.toggle` | Toggle plugin modules |
+| `nytrix.info` | View plugin information |
+| `nytrix.scoreboard.toggle` | Toggle personal scoreboard |
 
-## Placeholders
+## Installation
 
-`{player} {displayname} {rank} {group} {prefix} {suffix} {name_color} {online} {max} {online_world}
-{ping} {ping_color} {world} {world_alias} {server} {gamemode} {x} {y} {z} {balance} {balance_formatted}
-{balance_short} {tps} {mspt} {time} {anim:name}` and any PlaceholderAPI `%placeholder%`.
+1. Download `NytrixTab-1.0.0.jar`.
+2. Upload it to your server's `plugins/` directory.
+3. Start your Paper server.
+4. Open `plugins/NytrixTab/`.
+5. Customize the YAML configuration files.
+6. Run `/nytrix reload`.
 
-## Build from source
+## Performance
 
-```bash
-cd nytrix-tab
-mvn package          # Java 21 + Maven 3.9
-# -> target/NytrixTab-1.0.0.jar
-```
+NYTRIX TAB is designed with performance in mind.
 
-## Project layout
+- Efficient update scheduling.
+- Placeholder caching.
+- Minimal unnecessary scoreboard updates.
+- Player data cleanup on disconnect.
+- Main-thread-safe Bukkit operations.
+- Optimized configuration management.
 
-```
-com.nytrix.tab
- ├─ NytrixTabPlugin        wiring, reload, module switches
- ├─ config/                ConfigManager, Settings, TabConfig, ScoreboardConfig
- ├─ tab/TabManager         header/footer, names, sorting
- ├─ scoreboard/            ScoreboardManager (sidebar profiles)
- ├─ board/                 PlayerBoard + BoardRegistry (private scoreboard per player)
- ├─ text/                  MiniMessage parser, placeholders, per-player context
- ├─ animation/             frame animations
- ├─ rank/                  group resolution (LuckPerms or permissions)
- ├─ hook/                  PlaceholderAPI, LuckPerms, Vault adapters
- ├─ command/, listener/
- └─ Messages, StateStore
-```
+## Developer Credit
 
-## Performance notes
+The developer credit is stored exclusively as a comment inside configuration files:
 
-* One repeating task per module. Every refresh only sends values that changed.
-* PlaceholderAPI results and Vault balances are cached per player; the caches have hard size limits and are cleared on quit.
-* The Bukkit scoreboard and player APIs are not thread-safe, so rendering runs on the main thread. The only asynchronous work is writing `data.yml`.
-* All per-player data is removed on quit and on reload.
+`# Powered By Nytrix`
+
+It is never displayed in the TAB list, scoreboard, chat, or other in-game interfaces.
+
+---
+
+**NYTRIX TAB — Customize Your Server.**
