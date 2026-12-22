@@ -1,0 +1,92 @@
+# ══════════════════════════════════════════════════════════════════════
+#  NYTRIX TAB  -  animations.yml
+#  Powered By Nytrix
+# ══════════════════════════════════════════════════════════════════════
+#  An animation is a list of frames. Use it anywhere with {anim:name}, for
+#  example in the scoreboard title or in the TAB header:   "{anim:sb-title}"
+#
+#    interval   ticks every frame is shown (20 ticks = 1 second)
+#    frames     list of frames. MiniMessage, gradients, {placeholders} and
+#               %placeholders% are allowed inside a frame.
+#
+#  All players see the same frame at the same time (it follows the server
+#  tick), so animations cost almost nothing.
+#
+#  Gradient tip: <gradient:#from:#to:PHASE> where PHASE goes from -1.0 to 1.0.
+#  Changing the phase from frame to frame makes the colors "flow".
+# ══════════════════════════════════════════════════════════════════════
+
+animations:
+
+  # Flowing gradient, used by the scoreboard title.
+  sb-title:
+    interval: 2
+    frames:
+      - "<gradient:#00f5ff:#7a5cff:-1.0><bold>NYTRIX</bold></gradient>"
+      - "<gradient:#00f5ff:#7a5cff:-0.8><bold>NYTRIX</bold></gradient>"
+      - "<gradient:#00f5ff:#7a5cff:-0.6><bold>NYTRIX</bold></gradient>"
+      - "<gradient:#00f5ff:#7a5cff:-0.4><bold>NYTRIX</bold></gradient>"
+      - "<gradient:#00f5ff:#7a5cff:-0.2><bold>NYTRIX</bold></gradient>"
+      - "<gradient:#00f5ff:#7a5cff:0.0><bold>NYTRIX</bold></gradient>"
+      - "<gradient:#00f5ff:#7a5cff:0.2><bold>NYTRIX</bold></gradient>"
+      - "<gradient:#00f5ff:#7a5cff:0.4><bold>NYTRIX</bold></gradient>"
+      - "<gradient:#00f5ff:#7a5cff:0.6><bold>NYTRIX</bold></gradient>"
+      - "<gradient:#00f5ff:#7a5cff:0.8><bold>NYTRIX</bold></gradient>"
+      - "<gradient:#00f5ff:#7a5cff:1.0><bold>NYTRIX</bold></gradient>"
+      - "<gradient:#00f5ff:#7a5cff:0.8><bold>NYTRIX</bold></gradient>"
+      - "<gradient:#00f5ff:#7a5cff:0.6><bold>NYTRIX</bold></gradient>"
+      - "<gradient:#00f5ff:#7a5cff:0.4><bold>NYTRIX</bold></gradient>"
+      - "<gradient:#00f5ff:#7a5cff:0.2><bold>NYTRIX</bold></gradient>"
+      - "<gradient:#00f5ff:#7a5cff:0.0><bold>NYTRIX</bold></gradient>"
+      - "<gradient:#00f5ff:#7a5cff:-0.2><bold>NYTRIX</bold></gradient>"
+      - "<gradient:#00f5ff:#7a5cff:-0.4><bold>NYTRIX</bold></gradient>"
+      - "<gradient:#00f5ff:#7a5cff:-0.6><bold>NYTRIX</bold></gradient>"
+      - "<gradient:#00f5ff:#7a5cff:-0.8><bold>NYTRIX</bold></gradient>"
+
+  # Server name with a light sweep, used by the TAB header.
+  tab-title:
+    interval: 3
+    frames:
+      - "<gradient:#00f5ff:#7a5cff><bold>{server}</bold></gradient>"
+      - "<gradient:#ffffff:#00f5ff:#7a5cff><bold>{server}</bold></gradient>"
+      - "<gradient:#7a5cff:#ffffff:#00f5ff><bold>{server}</bold></gradient>"
+      - "<gradient:#00f5ff:#7a5cff:#ffffff><bold>{server}</bold></gradient>"
+      - "<gradient:#7a5cff:#00f5ff><bold>{server}</bold></gradient>"
+
+  # Rotating tips, used by the TAB footer. Slow on purpose (5 seconds a frame).
+  tips:
+    interval: 100
+    frames:
+      - "<gray>Tip: <white>hide the scoreboard with <aqua>/sbtoggle"
+      - "<gray>Tip: <white>you are playing on <aqua>{server}"
+      - "<gray>Tip: <white>your rank is {rank}"
+
+  # Example of a typing effect (not used by default).
+  # Use it with:  "{anim:typing}"
+  typing:
+    interval: 4
+    frames:
+      - "<aqua>_"
+      - "<aqua>N_"
+      - "<aqua>NY_"
+      - "<aqua>NYT_"
+      - "<aqua>NYTR_"
+      - "<aqua>NYTRI_"
+      - "<aqua>NYTRIX_"
+      - "<aqua>NYTRIX"
+      - "<aqua>NYTRIX_"
+      - "<aqua>NYTRIX"
+
+  # Example of a rainbow (not used by default).
+  # Use it with:  "{anim:rainbow}"
+  rainbow:
+    interval: 2
+    frames:
+      - "<rainbow:0><bold>{server}</bold></rainbow>"
+      - "<rainbow:1><bold>{server}</bold></rainbow>"
+      - "<rainbow:2><bold>{server}</bold></rainbow>"
+      - "<rainbow:3><bold>{server}</bold></rainbow>"
+      - "<rainbow:4><bold>{server}</bold></rainbow>"
+      - "<rainbow:5><bold>{server}</bold></rainbow>"
+      - "<rainbow:6><bold>{server}</bold></rainbow>"
+      - "<rainbow:7><bold>{server}</bold></rainbow>"

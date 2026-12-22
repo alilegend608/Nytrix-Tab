@@ -1,0 +1,92 @@
+# ══════════════════════════════════════════════════════════════════════
+#  NYTRIX TAB  -  config.yml  (general settings)
+#  Powered By Nytrix
+# ══════════════════════════════════════════════════════════════════════
+#  Files:
+#    config.yml      general settings, integrations, performance   (this file)
+#    tab.yml         TAB list: header, footer, names, ranks, sorting
+#    scoreboard.yml  sidebar scoreboard profiles
+#    animations.yml  reusable animations, used as {anim:name}
+#    messages.yml    every text the plugin sends in-game
+#
+#  Apply changes without a restart:   /nytrix reload
+#  Colors: MiniMessage  (<red>, <#ff8800>, <gradient:#00f5ff:#7a5cff>, <rainbow>)
+#          and, when legacy-colors is true, &a &l &#ff8800 codes as well.
+# ══════════════════════════════════════════════════════════════════════
+
+# Name shown by the {server} placeholder.
+# Example: "Nytrix Network"
+server-name: "Nytrix Network"
+
+# Default state of each module.
+# /nytrix tab <on|off|toggle> and /nytrix scoreboard <on|off|toggle> change the
+# state in-game and remember it in data.yml. data.yml wins over this section;
+# delete data.yml to go back to the values below.
+modules:
+  # The TAB list (header, footer, names, sorting).
+  tab: true
+  # The sidebar scoreboard.
+  scoreboard: true
+
+# Accept legacy color codes (&a, &l, &#rrggbb and section-sign codes) next to
+# MiniMessage. Useful for LuckPerms prefixes written as "&c[Admin]".
+# Set to false if you want a literal "&" to be printed as-is.
+legacy-colors: true
+
+# Friendly names for worlds, used by {world_alias}. Key = real world folder name.
+# Example: world_nether: "The Nether"
+world-aliases:
+  world: "Overworld"
+  world_nether: "The Nether"
+  world_the_end: "The End"
+
+# Ping coloring, used by {ping_color}. Entries are checked from the lowest "max"
+# to the highest; the first entry where ping <= max wins.
+# Example: a ping of 80 ms with the entries below is yellow.
+ping:
+  colors:
+    excellent:
+      max: 50
+      color: "<green>"
+    good:
+      max: 100
+      color: "<yellow>"
+    average:
+      max: 200
+      color: "<gold>"
+    poor:
+      max: 350
+      color: "<red>"
+  # Used when the ping is higher than every "max" above.
+  fallback-color: "<dark_red>"
+
+# Format of {time}. Java DateTimeFormatter pattern, server time zone.
+# Examples: "HH:mm"   "hh:mm a"   "dd/MM HH:mm:ss"
+time-format: "HH:mm"
+
+placeholders:
+  # Text shown by {balance*} when Vault or an economy plugin is missing.
+  balance-unavailable: "N/A"
+
+# Optional plugins. The plugin works without any of them; set to false to
+# ignore one even if it is installed.
+integrations:
+  # %placeholders% from PlaceholderAPI are resolved in every line.
+  placeholderapi: true
+  # Primary group, prefix and suffix are read from LuckPerms.
+  luckperms: true
+  # {balance}, {balance_formatted} and {balance_short} use the Vault economy.
+  vault: true
+
+performance:
+  # PlaceholderAPI results are cached per player for this many ticks (20 = 1 s).
+  # Higher = less load, lower = faster reaction. 0 disables the cache.
+  placeholder-cache-ticks: 10
+  # Vault balances are cached per player for this many ticks.
+  balance-cache-ticks: 100
+  # If another plugin replaces a player's scoreboard, take it back. Set to false
+  # if a minigame plugin must be able to show its own scoreboard.
+  force-scoreboard: true
+
+# Print extra diagnostic lines in the console.
+debug: false

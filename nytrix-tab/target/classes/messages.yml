@@ -1,0 +1,66 @@
+# ══════════════════════════════════════════════════════════════════════
+#  NYTRIX TAB  -  messages.yml  (every text sent in-game)
+#  Powered By Nytrix
+# ══════════════════════════════════════════════════════════════════════
+#  MiniMessage is used. {prefix} is replaced by the "prefix" entry below.
+#  Other {tokens} are filled in by the plugin, they are listed in the comment
+#  above each message. A message can be a single string or a list of lines.
+# ══════════════════════════════════════════════════════════════════════
+
+# Put in front of messages with {prefix}.
+prefix: "<gradient:#00f5ff:#7a5cff><bold>NYTRIX</bold></gradient> <dark_gray>»</dark_gray> "
+
+no-permission: "{prefix}<red>You do not have permission to do that."
+player-only: "{prefix}<red>This command can only be used by a player."
+
+# Tokens: {input} {label}
+unknown-subcommand: "{prefix}<red>Unknown subcommand <yellow>{input}</yellow>. Use <yellow>/{label} help</yellow>."
+
+# Tokens: {label}
+help:
+  - "<dark_gray><strikethrough>                                        </strikethrough>"
+  - "<gradient:#00f5ff:#7a5cff><bold>NYTRIX TAB</bold></gradient> <gray>commands"
+  - "<aqua>/{label} reload <dark_gray>- <gray>reload every file"
+  - "<aqua>/{label} tab <on|off|toggle> <dark_gray>- <gray>enable or disable the TAB list"
+  - "<aqua>/{label} scoreboard <on|off|toggle> <dark_gray>- <gray>enable or disable the scoreboard"
+  - "<aqua>/{label} info <dark_gray>- <gray>show the current state"
+  - "<aqua>/sbtoggle [on|off] <dark_gray>- <gray>show or hide your own scoreboard"
+  - "<dark_gray><strikethrough>                                        </strikethrough>"
+
+# Tokens: {ms}
+reload-success: "{prefix}<green>Every file was reloaded in <white>{ms} ms</white>."
+# Tokens: {count}
+reload-problems: "{prefix}<yellow>Reloaded with <white>{count}</white> problem(s). Invalid files keep their previous values:"
+# Tokens: {error}
+reload-problem-line: "<red> ✘ <gray>{error}"
+
+# Display names of the modules, used by the messages below.
+module-names:
+  tab: "TAB list"
+  scoreboard: "Scoreboard"
+
+# Tokens: {module}
+module-enabled: "{prefix}<white>{module} <green>enabled</green>."
+module-disabled: "{prefix}<white>{module} <red>disabled</red>."
+# Tokens: {label} {module_key}
+module-usage: "{prefix}<gray>Usage: <yellow>/{label} {module_key} <on|off|toggle>"
+
+# Personal scoreboard toggle (/sbtoggle).
+personal-scoreboard-shown: "{prefix}<green>Your scoreboard is now visible."
+personal-scoreboard-hidden: "{prefix}<yellow>Your scoreboard is now hidden. Use <white>/sbtoggle</white> to show it again."
+personal-module-off: "{prefix}<red>The scoreboard is currently disabled on this server."
+
+# State words used by /nytrix info.
+state-on: "<green>ON"
+state-off: "<red>OFF"
+integration-found: "<green>found"
+integration-missing: "<dark_gray>not installed"
+
+# Tokens: {version} {tab} {scoreboard} {players} {boards} {papi} {luckperms} {vault}
+info:
+  - "<dark_gray><strikethrough>                                        </strikethrough>"
+  - "<gradient:#00f5ff:#7a5cff><bold>NYTRIX TAB</bold></gradient> <gray>v{version}"
+  - "<gray>TAB list: {tab} <dark_gray>| <gray>Scoreboard: {scoreboard}"
+  - "<gray>Players: <white>{players} <dark_gray>| <gray>Active boards: <white>{boards}"
+  - "<gray>PlaceholderAPI: {papi} <dark_gray>| <gray>LuckPerms: {luckperms} <dark_gray>| <gray>Vault: {vault}"
+  - "<dark_gray><strikethrough>                                        </strikethrough>"

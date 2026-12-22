@@ -1,0 +1,89 @@
+# ══════════════════════════════════════════════════════════════════════
+#  NYTRIX TAB  -  scoreboard.yml  (sidebar scoreboard)
+#  Powered By Nytrix
+# ══════════════════════════════════════════════════════════════════════
+#  Placeholders: see the list at the top of tab.yml. {anim:name} and
+#  PlaceholderAPI %placeholders% are supported in the title and every line.
+#  Minecraft shows at most 15 lines; extra lines are ignored.
+#  Players can hide their own scoreboard with /sbtoggle.
+# ══════════════════════════════════════════════════════════════════════
+
+# How often the scoreboard is refreshed, in ticks (20 ticks = 1 second).
+# Only lines whose text changed are sent to the player.
+# Example: 5 -> smooth title animation, still very cheap.
+update-interval: 5
+
+# Hide the red score numbers on the right side of the sidebar (1.20.3+).
+hide-numbers: true
+
+# Worlds where no scoreboard is shown.
+# Example: [minigame_lobby, creative_plots]
+disabled-worlds: []
+
+# Profile used when no other profile matches.
+default-profile: default
+
+# Profiles are checked from the highest priority to the lowest. The first one
+# whose conditions match the player is shown.
+#   priority    higher number is checked first
+#   permission  (optional) player needs this permission
+#   worlds      (optional) list of worlds where the profile is used
+#   title       animated titles are supported:  "{anim:sb-title}"
+#   lines       top to bottom, "" = empty line
+profiles:
+  # Shown to staff members (permission scoreboard.admin below).
+  admin:
+    priority: 20
+    permission: "nytrix.scoreboard.admin"
+    title: "{anim:sb-title}"
+    lines:
+      - "<dark_gray>{time}"
+      - ""
+      - " <gradient:#ff3d3d:#ff8a3d>» Staff</gradient>"
+      - "  <gray>Name: <white>{player}"
+      - "  <gray>Rank: {rank}"
+      - "  <gray>Mode: <white>{gamemode}"
+      - ""
+      - " <gradient:#00f5ff:#7a5cff>» Server</gradient>"
+      - "  <gray>TPS: <white>{tps} <dark_gray>(<white>{mspt}ms<dark_gray>)"
+      - "  <gray>Online: <white>{online}<dark_gray>/<white>{max}"
+      - "  <gray>World: <white>{world}"
+      - ""
+      - " <gray>{server}"
+
+  # Shown in the nether only.
+  nether:
+    priority: 10
+    worlds: [world_nether]
+    title: "<gradient:#ff3d3d:#ff9a3d><bold>THE NETHER</bold></gradient>"
+    lines:
+      - "<dark_gray>{time}"
+      - ""
+      - " <red>» Player</red>"
+      - "  <gray>Name: <white>{player}"
+      - "  <gray>Rank: {rank}"
+      - "  <gray>Balance: <green>${balance_short}"
+      - ""
+      - " <red>» Position</red>"
+      - "  <gray>XYZ: <white>{x} {y} {z}"
+      - ""
+      - " <gray>{server}"
+
+  # Fallback profile for everyone else.
+  default:
+    priority: 0
+    title: "{anim:sb-title}"
+    lines:
+      - "<dark_gray>{time}"
+      - ""
+      - " <gradient:#00f5ff:#7a5cff>» Player</gradient>"
+      - "  <gray>Name: <white>{player}"
+      - "  <gray>Rank: {rank}"
+      - "  <gray>Balance: <green>${balance_short}"
+      - ""
+      - " <gradient:#00f5ff:#7a5cff>» Server</gradient>"
+      - "  <gray>Online: <white>{online}<dark_gray>/<white>{max}"
+      - "  <gray>Ping: {ping_color}{ping}ms"
+      - "  <gray>World: <white>{world_alias}"
+      - ""
+      - " <gray>{server}"

@@ -1,0 +1,37 @@
+name: NytrixTab
+main: com.nytrix.tab.NytrixTabPlugin
+version: '${project.version}'
+api-version: '1.21'
+description: Premium TAB list and sidebar scoreboard.
+softdepend: [PlaceholderAPI, LuckPerms, Vault]
+
+commands:
+  nytrix:
+    description: NYTRIX TAB main command (reload, on/off, info).
+    usage: /<command> help
+    aliases: [nytrixtab, ntab]
+  sbtoggle:
+    description: Show or hide your own scoreboard.
+    usage: /<command> [on|off]
+    aliases: [togglesb, scoreboardtoggle]
+
+permissions:
+  nytrix.admin:
+    description: Access to every NYTRIX TAB admin command.
+    default: op
+    children:
+      nytrix.reload: true
+      nytrix.toggle: true
+      nytrix.info: true
+  nytrix.reload:
+    description: Allows /nytrix reload.
+    default: op
+  nytrix.toggle:
+    description: Allows /nytrix tab|scoreboard on|off|toggle.
+    default: op
+  nytrix.info:
+    description: Allows /nytrix info.
+    default: op
+  nytrix.scoreboard.toggle:
+    description: Allows /sbtoggle (hide your own scoreboard).
+    default: true

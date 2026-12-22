@@ -1,0 +1,168 @@
+# ══════════════════════════════════════════════════════════════════════
+#  NYTRIX TAB  -  tab.yml  (TAB list)
+#  Powered By Nytrix
+# ══════════════════════════════════════════════════════════════════════
+#  Internal placeholders (work everywhere, no extra plugin needed):
+#    {player} {displayname} {rank} {group} {prefix} {suffix} {name_color}
+#    {online} {max} {online_world} {ping} {ping_color}
+#    {world} {world_alias} {server} {gamemode} {x} {y} {z}
+#    {balance} {balance_formatted} {balance_short}      (needs Vault)
+#    {tps} {mspt} {time}
+#    {anim:name}                                         (animations.yml)
+#  Any %placeholder% of PlaceholderAPI also works.
+# ══════════════════════════════════════════════════════════════════════
+
+# How often the TAB list is refreshed, in ticks (20 ticks = 1 second).
+# Only changed values are sent to players, so low values are cheap.
+# Example: 10 -> twice per second, enough for smooth animations.
+refresh-interval: 10
+
+# Change how every player is displayed in the TAB list (see "layouts" below).
+# Set to false to keep the vanilla names.
+player-list:
+  enabled: true
+
+# Sorting of the player list. Vanilla sorts by team name, so NYTRIX TAB puts
+# every player into a sorting team on each player's private scoreboard.
+sorting:
+  enabled: true
+  # Order of the sorting criteria. Available: world, rank
+  # Example: [world, rank]  -> players are grouped by world, then by rank.
+  # Example: [rank]         -> only the rank matters.
+  # Players with the same result are sorted by name (vanilla behavior).
+  order: [rank]
+  # World order used by the "world" criteria. First world = first in the list.
+  # Worlds not listed here are placed at the end.
+  world-order:
+    - world
+    - world_nether
+    - world_the_end
+
+# Show the group's nametag-prefix / nametag-suffix above players' heads.
+# Uses scoreboard teams, so it only works while sorting teams are active
+# (sorting.enabled: true). Values come from "groups" below.
+nametags:
+  enabled: false
+
+# Where the rank of a player comes from.
+#   AUTO        LuckPerms primary group if LuckPerms is installed and the group
+#               exists in "groups" below, otherwise the "permission" of a group.
+#   LUCKPERMS   only LuckPerms primary group.
+#   PERMISSION  only the "permission" entries below (works without LuckPerms).
+rank-source: AUTO
+
+# Use the prefix and suffix defined in LuckPerms (meta) instead of the ones in
+# "groups". Falls back to the group values when the player has none.
+luckperms-meta: false
+
+# Group used when nothing matches.
+default-group: default
+
+# Rank definitions. The key is the LuckPerms group name (lowercase).
+#   priority   lower number = higher in the TAB list and checked first
+#   permission permission that identifies the rank when LuckPerms is absent
+#              (LuckPerms creates "group.<name>" automatically)
+#   display    text of {rank}
+#   prefix     text of {prefix}
+#   suffix     text of {suffix}
+#   name-color text of {name_color}, put in front of the player name
+#   nametag-prefix / nametag-suffix   used when nametags.enabled is true
+groups:
+  owner:
+    priority: 1
+    permission: "group.owner"
+    display: "<gradient:#ff3d3d:#ff8a3d><bold>Owner</bold></gradient>"
+    prefix: "<gradient:#ff3d3d:#ff8a3d><bold>OWNER</bold></gradient> "
+    suffix: ""
+    name-color: "<red>"
+    nametag-prefix: "<red><bold>OWNER</bold> "
+  admin:
+    priority: 2
+    permission: "group.admin"
+    display: "<red><bold>Admin</bold>"
+    prefix: "<red><bold>ADMIN</bold> "
+    suffix: ""
+    name-color: "<red>"
+    nametag-prefix: "<red><bold>ADMIN</bold> "
+  moderator:
+    priority: 3
+    permission: "group.moderator"
+    display: "<gold><bold>Moderator</bold>"
+    prefix: "<gold><bold>MOD</bold> "
+    suffix: ""
+    name-color: "<gold>"
+    nametag-prefix: "<gold><bold>MOD</bold> "
+  helper:
+    priority: 4
+    permission: "group.helper"
+    display: "<aqua><bold>Helper</bold>"
+    prefix: "<aqua><bold>HELPER</bold> "
+    suffix: ""
+    name-color: "<aqua>"
+    nametag-prefix: "<aqua><bold>HELPER</bold> "
+  vip:
+    priority: 5
+    permission: "group.vip"
+    display: "<gradient:#00f5ff:#7a5cff><bold>VIP</bold></gradient>"
+    prefix: "<gradient:#00f5ff:#7a5cff><bold>VIP</bold></gradient> "
+    suffix: ""
+    name-color: "<aqua>"
+    nametag-prefix: "<aqua><bold>VIP</bold> "
+  default:
+    priority: 100
+    permission: ""
+    display: "<gray>Member"
+    prefix: "<gray>"
+    suffix: ""
+    name-color: "<gray>"
+    nametag-prefix: ""
+
+# TAB layouts. A layout defines the header, the footer and the format of every
+# name in the player list. Lines are joined with a line break.
+#   header / footer  list of lines, MiniMessage + placeholders + animations
+#   player-format    how every player is shown in the list
+layouts:
+  default:
+    header:
+      - ""
+      - "{anim:tab-title}"
+      - "<gray>Welcome <white>{player}</white> <dark_gray>»</dark_gray> {rank}"
+      - ""
+    footer:
+      - ""
+      - "<gray>Online <gradient:#00f5ff:#7a5cff>{online}<dark_gray>/</dark_gray>{max}</gradient>  <dark_gray>|</dark_gray>  <gray>Ping {ping_color}{ping}ms  <dark_gray>|</dark_gray>  <gray>TPS <white>{tps}"
+      - "{anim:tips}"
+      - ""
+    player-format: "{prefix}{name_color}{player}{suffix} <dark_gray>• {ping_color}{ping}ms"
+
+  # Example of a second layout, used by world-layouts below.
+  nether:
+    header:
+      - ""
+      - "<gradient:#ff3d3d:#ff9a3d><bold>{server}</bold></gradient>"
+      - "<gray>You are in <red>{world_alias}"
+      - ""
+    footer:
+      - ""
+      - "<gray>Players here <white>{online_world} <dark_gray>|</dark_gray> <gray>Online <white>{online}<dark_gray>/<white>{max}"
+      - ""
+    player-format: "{prefix}{name_color}{player}{suffix} <dark_gray>• <red>{world_alias}"
+
+  end:
+    header:
+      - ""
+      - "<gradient:#b36bff:#ffffff><bold>{server}</bold></gradient>"
+      - "<gray>You are in <light_purple>{world_alias}"
+      - ""
+    footer:
+      - ""
+      - "<gray>Players here <white>{online_world} <dark_gray>|</dark_gray> <gray>Online <white>{online}<dark_gray>/<white>{max}"
+      - ""
+    player-format: "{prefix}{name_color}{player}{suffix} <dark_gray>• {ping_color}{ping}ms"
+
+# Which layout a world uses. Worlds that are not listed use "default".
+# Key = world name, value = layout name from "layouts".
+# Example: my_skyblock: nether
+world-layouts:
+  world_nether: nether
+  world_the_end: end
